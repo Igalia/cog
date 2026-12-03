@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+#define _POSIX_C_SOURCE 200809L
+
 #include "../../core/cog.h"
 
 #include "cog-drm-renderer.h"
@@ -456,7 +458,7 @@ init_drm(void)
         if (!(device->available_nodes & (1 << DRM_NODE_PRIMARY)))
             continue;
 
-        drm_data.fd = open (device->nodes[DRM_NODE_PRIMARY], O_RDWR);
+        drm_data.fd = open (device->nodes[DRM_NODE_PRIMARY], O_RDWR | O_CLOEXEC);
         if (drm_data.fd < 0)
             continue;
 
