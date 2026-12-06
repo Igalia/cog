@@ -737,8 +737,10 @@ init_gbm (void)
 static void
 clear_egl (void)
 {
-    if (egl_data.display != EGL_NO_DISPLAY)
+    if (egl_data.display != EGL_NO_DISPLAY) {
+        eglMakeCurrent (egl_data.display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
         eglTerminate (egl_data.display);
+    }
     eglReleaseThread ();
 }
 
