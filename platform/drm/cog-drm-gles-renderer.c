@@ -92,8 +92,8 @@ cog_drm_gles_renderer_handle_egl_image(void *data, struct wpe_fdo_egl_exported_i
 
     struct gbm_bo *bo = gbm_surface_lock_front_buffer(self->gbm_surface);
 
-    uint32_t handles[4], strides[4], offsets[4];
-    uint64_t modifiers[4];
+    uint32_t handles[4] = {0}, strides[4] = {0}, offsets[4] = {0};
+    uint64_t modifiers[4] = {0};
 
     for (unsigned i = 0; i < gbm_bo_get_plane_count(bo); i++) {
         handles[i] = gbm_bo_get_handle_for_plane(bo, i).u32;
@@ -115,6 +115,9 @@ cog_drm_gles_renderer_handle_egl_image(void *data, struct wpe_fdo_egl_exported_i
     int ret = drmModeAddFB2WithModifiers(drm_fd, self->mode.hdisplay, self->mode.vdisplay, self->gbm_format, handles,
                                          strides, offsets, modifiers, &fb_id, flags);
     if (ret) {
+        g_warning("%s: drmModeAddFB2WithModifiers failed (%s), modifier %#" G_GINT64_MODIFIER
+                  "x; retrying without modifiers",
+                  __func__, g_strerror(errno), (guint64) modifiers[0]);
         handles[0] = gbm_bo_get_handle(bo).u32;
         handles[1] = handles[2] = handles[3] = 0;
         strides[0] = gbm_bo_get_stride(bo);
