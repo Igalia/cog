@@ -92,8 +92,8 @@ cog_drm_gles_renderer_handle_egl_image(void *data, struct wpe_fdo_egl_exported_i
 
     struct gbm_bo *bo = gbm_surface_lock_front_buffer(self->gbm_surface);
 
-    uint32_t handles[4], strides[4], offsets[4];
-    uint64_t modifiers[4];
+    uint32_t handles[4] = {0}, strides[4] = {0}, offsets[4] = {0};
+    uint64_t modifiers[4] = {0};
 
     for (unsigned i = 0; i < gbm_bo_get_plane_count(bo); i++) {
         handles[i] = gbm_bo_get_handle_for_plane(bo, i).u32;
