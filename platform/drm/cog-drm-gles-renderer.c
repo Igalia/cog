@@ -115,6 +115,9 @@ cog_drm_gles_renderer_handle_egl_image(void *data, struct wpe_fdo_egl_exported_i
     int ret = drmModeAddFB2WithModifiers(drm_fd, self->mode.hdisplay, self->mode.vdisplay, self->gbm_format, handles,
                                          strides, offsets, modifiers, &fb_id, flags);
     if (ret) {
+        g_warning("%s: drmModeAddFB2WithModifiers failed (%s), modifier %#" G_GINT64_MODIFIER
+                  "x; retrying without modifiers",
+                  __func__, g_strerror(errno), (guint64) modifiers[0]);
         handles[0] = gbm_bo_get_handle(bo).u32;
         handles[1] = handles[2] = handles[3] = 0;
         strides[0] = gbm_bo_get_stride(bo);
